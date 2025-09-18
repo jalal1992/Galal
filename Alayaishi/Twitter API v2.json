@@ -1,0 +1,213 @@
+{
+	"info": {
+		"_postman_id": "86e7d8ab-007b-4634-a4f0-59283a74dc7b",
+		"name": "Twitter API v2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_uid": "48472259-86e7d8ab-007b-4634-a4f0-59283a74dc7b"
+	},
+	"item": [
+		{
+			"name": "Post a Tweet",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "512faf0a-56ea-48af-afa7-34470e259d71",
+						"exec": [
+							"//globals include vars firstName and country ",
+							"const stringWithVars = pm.globals.replaceIn(\"Hi, my name is {{firstName}} and I am from {{city}}.\");",
+							"console.log(stringWithVars);",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "ba5c45f8-1cf8-492a-93b6-38b76a43bcc2",
+						"exec": [
+							"",
+							"    "
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "079eed2c-da5d-44fb-9d23-8338c8030459",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "oauth1",
+					"oauth1": [
+						{
+							"key": "addParamsToHeader",
+							"value": true,
+							"type": "boolean"
+						},
+						{
+							"key": "token",
+							"value": "1960466070306766848-0SB8Zo2qAEHZRR2dBycNzqXtQaK8XU",
+							"type": "string"
+						},
+						{
+							"key": "tokenSecret",
+							"value": "ChfmbOnTrW2GzVE45dfWc7GX3fG0YIjjYF8BXPduzfpGd",
+							"type": "string"
+						},
+						{
+							"key": "consumerSecret",
+							"value": "eqHxPcOPxOXsRwkpwVYDVVOiWF3ldm1xDOfqgNsyh9X00UBfdG",
+							"type": "string"
+						},
+						{
+							"key": "consumerKey",
+							"value": "orphmL9fM8siwzbZLzmUbysfv",
+							"type": "string"
+						},
+						{
+							"key": "signatureMethod",
+							"value": "HMAC-SHA1",
+							"type": "string"
+						},
+						{
+							"key": "version",
+							"value": "1.0",
+							"type": "string"
+						},
+						{
+							"key": "addEmptyParamsToSign",
+							"value": false,
+							"type": "boolean"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\n{\n  \"text\": \"gm\"\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.twitter.com/2/tweets",
+					"protocol": "https",
+					"host": [
+						"api",
+						"twitter",
+						"com"
+					],
+					"path": [
+						"2",
+						"tweets"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST https://api.twitter.com/2/tweets",
+			"id": "fafd1608-8e13-4197-9709-02f429de4a34",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\n{\n  \"text\": \"gm\"\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.twitter.com/2/tweets",
+					"protocol": "https",
+					"host": [
+						"api",
+						"twitter",
+						"com"
+					],
+					"path": [
+						"2",
+						"tweets"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "https://api.twitter.com/2/tweets",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3b0f7f96-2923-4936-a897-80dc36769c23",
+						"exec": [
+							"const emojis = [\"🌞\",\"💪\",\"🍠\",\"🍵\"]",
+							"",
+							"const emojiDeJour = emojis[Math.floor(Math.random() * emojis.length)]",
+							"",
+							"pm.collectionVariables.set(\"emojiDeJour\", emojiDe"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "698494ca-82be-4f09-b9ae-0449eb9b67a5",
+						"exec": [
+							"{",
+							"        \"text\": \"gm {{emojiDeJour}}\"",
+							"        }",
+							"        ",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "47266226-5c87-48b4-bde6-95b34519dc09",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"strictSSL": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\n{\n  \"text\": \"gm\"\n  }"
+				},
+				"url": {
+					"raw": "https://api.twitter.com/2/tweets",
+					"protocol": "https",
+					"host": [
+						"api",
+						"twitter",
+						"com"
+					],
+					"path": [
+						"2",
+						"tweets"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
